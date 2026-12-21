@@ -116,7 +116,7 @@ export default function PaymentPage() {
               </div>
               <div className="flex justify-between text-gray-300 mb-4">
                 <span>Delivery</span>
-                <span>Instant, by email</span>
+                <span>Saved to your profile</span>
               </div>
               <div className="flex justify-between text-white text-xl font-bold border-t border-gray-700 pt-4 mb-6">
                 <span>Total</span>
