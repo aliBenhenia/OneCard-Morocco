@@ -21,25 +21,55 @@ export type OrderRecord = {
 
 const useMongo = () => Boolean(process.env.MONGODB_URI)
 
-async function blobs() {
-  const { getStore } = await import("@netlify/blobs")
-  // Next.js patches fetch and can cache or hold these calls: always go to the network.
-  const noStoreFetch: typeof fetch = (input, init) => fetch(input, { ...init, cache: "no-store" })
-  return getStore({ name: "onecard", fetch: noStoreFetch } as any)
+// Minimal Netlify Blobs client over the site store's HTTP endpoint.
+// (The official client hung inside the Next.js runtime, so this talks to the same API directly.)
+function blobsContext() {
+  const raw = process.env.NETLIFY_BLOBS_CONTEXT || (globalThis as any).netlifyBlobsContext
+  if (!raw) throw new Error("Netlify Blobs is not available here")
+  return JSON.parse(Buffer.from(raw, "base64").toString()) as {
+    edgeURL: string
+    uncachedEdgeURL?: string
+    token: string
+    siteID: string
+  }
 }
 
-// Netlify Blobs reads can lag a few seconds behind writes, so recent writes
-// are also kept in memory for the life of the function instance.
+async function blobRequest(method: "GET" | "PUT", key: string, body?: string) {
+  const ctx = blobsContext()
+  // Reads go to the uncached endpoint so a write is visible right away.
+  const base = method === "GET" && ctx.uncachedEdgeURL ? ctx.uncachedEdgeURL : ctx.edgeURL
+  const url = new URL(`/${ctx.siteID}/site:onecard/${key.split("/").map(encodeURIComponent).join("/")}`, base)
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 8000)
+  try {
+    const res = await fetch(url, {
+      method,
+      body,
+      cache: "no-store",
+      signal: ctrl.signal,
+      headers: {
+        authorization: `Bearer ${ctx.token}`,
+        ...(method === "PUT" ? { "content-type": "application/json", "cache-control": "max-age=0, stale-while-revalidate=60" } : {}),
+      },
+    })
+    if (method === "GET" && res.status === 404) return null
+    if (!res.ok) throw new Error(`Blobs ${method} ${res.status}`)
+    return method === "GET" ? await res.text() : ""
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+// Keep recent writes in memory too, in case a read lands before the write has spread.
 const recent = new Map<string, unknown>()
 async function readJSON<T>(key: string): Promise<T | null> {
-  const s = await blobs()
-  const v = (await s.get(key, { type: "json" })) as T | null
-  return v ?? ((recent.get(key) as T) || null)
+  const text = await blobRequest("GET", key)
+  if (text) return JSON.parse(text) as T
+  return (recent.get(key) as T) || null
 }
 async function writeJSON(key: string, value: unknown) {
   recent.set(key, value)
-  const s = await blobs()
-  await s.setJSON(key, value)
+  await blobRequest("PUT", key, JSON.stringify(value))
 }
 
 async function mongo() {
