@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+
 import { useState, useEffect, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { motion, AnimatePresence } from "framer-motion"
@@ -12,31 +14,35 @@ export function HeroSection() {
 
   const slides = [
     {
-      title: "Never run out again!",
-      subtitle: "Top up your balance data in seconds",
-      buttonText: "Recharge now",
-      image: "https://placehold.co/600x400/8A2BE2/FFFFFF?text=STC+Cards",
-      description: "Instant mobile recharge with the best rates"
+      title: "Game credit in a few clicks",
+      subtitle: "Google Play, PUBG UC, Razer Gold and more",
+      buttonText: "Shop mobile",
+      href: "/products?category=Mobile",
+      image: "/google-play-gift-card.png",
+      description: "Prices in dirhams, discount shown up front"
     },
     {
       title: "Instant Digital Delivery",
       subtitle: "Pick a card, check out, find the order in your profile",
       buttonText: "Shop Now",
-      image: "https://placehold.co/600x400/4169E1/FFFFFF?text=Netflix+Gift",
-      description: "Entertainment cards delivered in seconds"
+      href: "/products?category=Entertainment",
+      image: "/netflix-gift-card.png",
+      description: "Netflix, iTunes and Spotify cards"
     },
     {
       title: "Clear prices in dirhams",
       subtitle: "Every price is shown in MAD, with the discount up front",
       buttonText: "View Deals",
-      image: "https://placehold.co/600x400/32CD32/FFFFFF?text=Amazon+Gift",
+      href: "/products?category=Shopping",
+      image: "/amazon-gift-card.png",
       description: "No surprise fees at checkout"
     },
     {
       title: "Gaming Power Up",
       subtitle: "Level up with gaming credits & subscriptions",
       buttonText: "Explore Gaming",
-      image: "https://placehold.co/600x400/FF4500/FFFFFF?text=PlayStation+Plus",
+      href: "/products?category=Gaming",
+      image: "/playstation-gift-card.png",
       description: "All your gaming needs in one place"
     }
   ]
@@ -173,8 +179,8 @@ export function HeroSection() {
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                     >
-                      <Button className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-4 text-lg rounded-full shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 mt-4">
-                        {slides[currentSlide].buttonText}
+                      <Button asChild className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-4 text-lg rounded-full shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 mt-4">
+                        <Link href={slides[currentSlide].href}>{slides[currentSlide].buttonText}</Link>
                       </Button>
                     </motion.div>
                   </motion.div>
@@ -199,8 +205,7 @@ export function HeroSection() {
                     
                     {/* Floating Elements */}
                     <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-r from-pink-500 to-rose-500 rounded-2xl shadow-xl flex items-center justify-center rotate-12">
-                      <span className="text-white font-bold text-xl">50%</span>
-                      <span className="absolute -bottom-2 text-white text-xs">OFF</span>
+                      <span className="text-white font-bold text-xl">MAD</span>
                     </div>
                     
                     <div className="absolute -bottom-6 -left-6 w-20 h-20 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full shadow-xl flex items-center justify-center">

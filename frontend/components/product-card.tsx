@@ -280,11 +280,6 @@ export function ProductCard({
             {/* Image Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             
-            {/* Security Badge */}
-            <div className="absolute bottom-3 left-3 bg-black/70 backdrop-blur-sm rounded-lg px-2 py-1 flex items-center text-xs">
-              <Shield className="h-3 w-3 text-green-400 mr-1" />
-              <span className="text-white">Secured 99.9%</span>
-            </div>
 
             {/* Rating */}
           </div>

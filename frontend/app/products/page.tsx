@@ -26,7 +26,7 @@ import {
   Facebook,
   Twitter,
   Linkedin,
-  Whatsapp
+  MessageCircle as Whatsapp
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -74,6 +74,11 @@ export default function ProductsPage() {
   const [isLoading, setIsLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedCategory, setSelectedCategory] = useState("All")
+  // Open a category straight from the home page (/products?category=Gaming)
+  useEffect(() => {
+    const c = new URLSearchParams(window.location.search).get("category")
+    if (c && categories.includes(c)) setSelectedCategory(c)
+  }, [])
   const [sortBy, setSortBy] = useState("popular")
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid")
   const [showFilters, setShowFilters] = useState(false)
