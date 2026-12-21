@@ -5,3 +5,7 @@
 [build.environment]
   NODE_VERSION = "22"
   NPM_FLAGS = "--legacy-peer-deps"
+
+# Runs the Next.js pages and API routes as Netlify Functions.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
