@@ -130,7 +130,7 @@ export default function ProfilePage() {
               status: order.status,
               paymentMethod: 'card', // Default value
               createdAt: order.createdAt,
-              currency: 'USD'
+              currency: 'MAD'
             })))
           }
         } catch (fallbackErr) {
@@ -158,7 +158,7 @@ export default function ProfilePage() {
   const formatCurrency = (amount) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
-      currency: 'USD'
+      currency: 'MAD'
     }).format(amount)
   }
 

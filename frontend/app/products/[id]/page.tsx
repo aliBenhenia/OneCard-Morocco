@@ -1,5 +1,8 @@
 "use client"
 
+import { useParams } from "next/navigation"
+import { findProduct, describe } from "@/lib/catalog"
+
 import { useState, useEffect, useRef, useLayoutEffect } from "react"
 import { Star, ShoppingCart, Zap, Shield, Truck, RotateCcw, Heart, Minus, Plus, ChevronLeft, ChevronRight, Package, Award, RefreshCw, Globe } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
@@ -53,8 +56,8 @@ const SkeletonLoader = () => (
   </div>
 )
 
-export default function ProductPage({ params }) {
-  const { id } = params
+export default function ProductPage() {
+  const { id } = useParams()
   const { dispatch, state } = useCart()
   const [product, setProduct] = useState(null)
   const [selectedImage, setSelectedImage] = useState(0)
@@ -76,28 +79,8 @@ export default function ProductPage({ params }) {
   useLayoutEffect(() => {
     setIsClient(true)
     
-    // Retrieve product info from localStorage
-    const storedProduct = localStorage.getItem(`product_${id}`)
-    if (storedProduct) {
-      try {
-        const productData = JSON.parse(storedProduct)
-        
-        // Generate additional mock images
-        const mockImages = [
-          productData.image,
-          `https://placehold.co/600x600/3b82f6/FFFFFF?text=${encodeURIComponent(productData.name)}+1`,
-          `https://placehold.co/600x600/ef4444/FFFFFF?text=${encodeURIComponent(productData.name)}+2`,
-          `https://placehold.co/600x600/10b981/FFFFFF?text=${encodeURIComponent(productData.name)}+3`,
-          `https://placehold.co/600x600/8b5cf6/FFFFFF?text=${encodeURIComponent(productData.name)}+4`,
-          `https://placehold.co/600x600/f59e0b/FFFFFF?text=${encodeURIComponent(productData.name)}+5`,
-          `https://placehold.co/600x600/ec4899/FFFFFF?text=${encodeURIComponent(productData.name)}+6`
-        ]
-        
-        setProduct({ ...productData, images: mockImages })
-      } catch (error) {
-        console.error("Error parsing product data:", error)
-      }
-    }
+    const found = findProduct(id)
+    if (found) setProduct({ ...found, images: [found.image], description: describe(found) })
 
     // Load recently viewed products
     try {
@@ -458,12 +441,6 @@ export default function ProductPage({ params }) {
                 <span className="bg-blue-500/20 text-blue-400 text-xs font-semibold px-3 py-1 rounded-full">
                   {product.category}
                 </span>
-                <div className="flex items-center bg-gray-800/50 px-3 py-1 rounded-full">
-                  <div className="flex mr-2">
-                    {renderStars(product.rating)}
-                  </div>
-                  <span className="text-gray-300 text-sm">({product.reviewCount})</span>
-                </div>
               </div>
               
               <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
@@ -681,18 +658,6 @@ export default function ProductPage({ params }) {
                   />
                 )}
               </button>
-              <button
-                className={`pb-4 px-1 font-medium transition-colors relative ${activeTab === 'reviews' ? 'text-white' : 'text-gray-400 hover:text-white'}`}
-                onClick={() => setActiveTab('reviews')}
-              >
-                Reviews ({mockReviews.length})
-                {activeTab === 'reviews' && (
-                  <motion.div 
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-500"
-                    layoutId="tab-indicator"
-                  />
-                )}
-              </button>
             </div>
           </div>
           
@@ -852,109 +817,6 @@ export default function ProductPage({ params }) {
               </motion.div>
             )}
             
-            {activeTab === 'reviews' && (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-                  <h3 className="text-2xl font-bold">Customer Reviews</h3>
-                  <div className="flex items-center bg-gray-800/50 px-4 py-2 rounded-full">
-                    <div className="flex mr-2">
-                      {renderStars(product.rating)}
-                    </div>
-                    <span className="text-lg font-medium mr-1">{product.rating}.0</span>
-                    <span className="text-gray-400">({product.reviewCount} reviews)</span>
-                  </div>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                  <div className="bg-gradient-to-br from-gray-800/30 to-gray-800/50 p-6 rounded-xl border border-gray-700/50">
-                    <h4 className="font-bold mb-4">Rating Distribution</h4>
-                    <div className="space-y-3">
-                      {[5, 4, 3, 2, 1].map((rating) => (
-                        <div key={rating} className="flex items-center">
-                          <div className="w-12 text-gray-400">{rating} star</div>
-                          <div className="flex-1 mx-3 h-2 bg-gray-700 rounded-full overflow-hidden">
-                            <div 
-                              className="h-full bg-yellow-500 rounded-full" 
-                              style={{ width: `${rating === 5 ? 65 : rating === 4 ? 20 : rating === 3 ? 10 : rating === 2 ? 3 : 2}%` }}
-                            ></div>
-                          </div>
-                          <div className="w-10 text-right text-gray-400">
-                            {rating === 5 ? '65%' : rating === 4 ? '20%' : rating === 3 ? '10%' : rating === 2 ? '3%' : '2%'}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  
-                  <div className="bg-gradient-to-br from-gray-800/30 to-gray-800/50 p-6 rounded-xl border border-gray-700/50">
-                    <h4 className="font-bold mb-4">Write a Review</h4>
-                    <div className="mb-4">
-                      <label className="block text-gray-400 mb-2">Your Rating</label>
-                      <div className="flex">
-                        {renderStars(0)}
-                      </div>
-                    </div>
-                    <div className="mb-4">
-                      <label className="block text-gray-400 mb-2">Your Review</label>
-                      <textarea 
-                        className="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        rows="4"
-                        placeholder="Share your experience with this product..."
-                      ></textarea>
-                    </div>
-                    <Button className="bg-blue-600 hover:bg-blue-700">
-                      Submit Review
-                    </Button>
-                  </div>
-                </div>
-                
-                <div className="space-y-6">
-                  {mockReviews.map((review) => (
-                    <motion.div 
-                      key={review.id}
-                      className="bg-gradient-to-br from-gray-800/30 to-gray-800/50 rounded-xl p-6 border border-gray-700/50 hover:from-gray-800/40 transition-all"
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <div className="flex flex-wrap justify-between gap-4 mb-4">
-                        <div>
-                          <h4 className="font-semibold text-lg">{review.name}</h4>
-                          <div className="flex items-center mt-1">
-                            <div className="flex mr-2">
-                              {renderStars(review.rating)}
-                            </div>
-                            <span className="text-sm text-gray-400">{review.date}</span>
-                          </div>
-                        </div>
-                        {review.verified && (
-                          <span className="bg-green-500/20 text-green-400 text-xs px-3 py-1 rounded-full flex items-center">
-                            <Shield className="h-3 w-3 mr-1" />
-                            Verified Purchase
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-gray-300 leading-relaxed">{review.comment}</p>
-                      
-                      <div className="mt-4 flex items-center text-sm text-gray-500">
-                        <button className="flex items-center mr-4 hover:text-blue-400 transition-colors">
-                          <Zap className="h-4 w-4 mr-1" />
-                          Helpful
-                        </button>
-                        <button className="flex items-center hover:text-blue-400 transition-colors">
-                          <RefreshCw className="h-4 w-4 mr-1" />
-                          Report
-                        </button>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            )}
           </div>
         </motion.div>
 

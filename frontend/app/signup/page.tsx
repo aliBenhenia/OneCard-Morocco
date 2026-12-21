@@ -60,9 +60,8 @@ export default function SignupPage() {
       })
 
       if (response.data.success) {
-        // Store token in localStorage or context (if available)
-        // localStorage.setItem('token', response.data.token)
-        router.push("/login")
+        localStorage.setItem('token', response.data.token)
+        router.push("/")
       }
     } catch (err) {
       setError(err.response?.data?.message || "Signup failed. Please try again.")

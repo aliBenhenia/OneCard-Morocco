@@ -98,7 +98,7 @@ export function CheckoutForm({ total, onSuccess }: CheckoutFormProps) {
         <div className="bg-gradient-to-r from-green-500/10 to-blue-500/10 p-6 rounded-xl border border-green-500/20 w-full max-w-md">
           <div className="flex justify-between items-center">
             <span className="text-gray-400 text-lg">Order Total:</span>
-            <span className="text-white font-bold text-2xl">{total.toFixed(2)} ₽</span>
+            <span className="text-white font-bold text-2xl">{total.toFixed(2)} MAD</span>
           </div>
         </div>
       </div>
@@ -460,7 +460,7 @@ export function CheckoutForm({ total, onSuccess }: CheckoutFormProps) {
                 <div className="space-y-3">
                   <div className="flex justify-between items-center text-sm">
                     <span className="text-gray-400">Subtotal:</span>
-                    <span className="text-white font-medium">{total.toFixed(2)} ₽</span>
+                    <span className="text-white font-medium">{total.toFixed(2)} MAD</span>
                   </div>
                   <div className="flex justify-between items-center text-sm">
                     <span className="text-gray-400">Processing Fee:</span>
@@ -474,7 +474,7 @@ export function CheckoutForm({ total, onSuccess }: CheckoutFormProps) {
                     <div className="flex justify-between items-center">
                       <span className="font-semibold text-white text-lg">Total:</span>
                       <span className="font-bold text-2xl bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                        {total.toFixed(2)} ₽
+                        {total.toFixed(2)} MAD
                       </span>
                     </div>
                   </div>
@@ -494,7 +494,7 @@ export function CheckoutForm({ total, onSuccess }: CheckoutFormProps) {
                   ) : (
                     <>
                       <Lock className="h-5 w-5 mr-2" />
-                      Complete Payment - {total.toFixed(2)} ₽
+                      Complete Payment - {total.toFixed(2)} MAD
                     </>
                   )}
                 </Button>
