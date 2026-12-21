@@ -1,16 +1,9 @@
 import jwt from "jsonwebtoken"
 import { NextResponse } from "next/server"
-import { connectDB } from "./db"
-import { User } from "./models"
+import { findUserById, jwtSecret, type UserRecord } from "./store"
 
-function secret() {
-  const s = process.env.JWT_SECRET
-  if (!s) throw new Error("JWT_SECRET is not set")
-  return s
-}
-
-export function signToken(userId: string) {
-  return jwt.sign({ userId }, secret(), { expiresIn: "7d" })
+export async function signToken(userId: string) {
+  return jwt.sign({ userId }, await jwtSecret(), { expiresIn: "7d" })
 }
 
 export function json(data: unknown, status = 200) {
@@ -21,20 +14,19 @@ export function fail(message: string, status = 400) {
   return json({ success: false, message }, status)
 }
 
-export async function currentUser(req: Request) {
+export async function currentUser(req: Request): Promise<UserRecord | null> {
   const header = req.headers.get("authorization") || ""
   if (!header.startsWith("Bearer ")) return null
   try {
-    const { userId } = jwt.verify(header.slice(7), secret()) as { userId: string }
-    await connectDB()
-    return await User.findById(userId).select("-password").lean()
+    const { userId } = jwt.verify(header.slice(7), await jwtSecret()) as { userId: string }
+    return await findUserById(userId)
   } catch {
     return null
   }
 }
 
-export function publicUser(u: any) {
-  return { id: String(u._id), _id: String(u._id), firstName: u.firstName, lastName: u.lastName, email: u.email, createdAt: u.createdAt }
+export function publicUser(u: UserRecord) {
+  return { id: u.id, _id: u.id, firstName: u.firstName, lastName: u.lastName, email: u.email, createdAt: u.createdAt }
 }
 
 export async function handle(fn: () => Promise<Response>) {

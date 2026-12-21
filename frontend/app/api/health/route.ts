@@ -1,11 +1,10 @@
-import { connectDB } from "@/lib/server/db"
+import { storageReady } from "@/lib/server/store"
 import { json } from "@/lib/server/auth"
 
 export async function GET() {
   try {
-    await connectDB()
-    return json({ status: "ok", db: "connected" })
+    return json({ status: "ok", storage: await storageReady() })
   } catch {
-    return json({ status: "error", db: "unreachable" }, 503)
+    return json({ status: "error", storage: "unreachable" }, 503)
   }
 }
