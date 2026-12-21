@@ -7,3 +7,5 @@ export async function GET(req: Request) {
     return json({ success: true, user: publicUser(user) })
   })
 }
+
+export const dynamic = "force-dynamic"

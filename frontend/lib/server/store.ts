@@ -23,7 +23,9 @@ const useMongo = () => Boolean(process.env.MONGODB_URI)
 
 async function blobs() {
   const { getStore } = await import("@netlify/blobs")
-  return getStore("onecard")
+  // Next.js patches fetch and can cache or hold these calls: always go to the network.
+  const noStoreFetch: typeof fetch = (input, init) => fetch(input, { ...init, cache: "no-store" })
+  return getStore({ name: "onecard", fetch: noStoreFetch } as any)
 }
 
 // Netlify Blobs reads can lag a few seconds behind writes, so recent writes

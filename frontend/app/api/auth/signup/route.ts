@@ -14,3 +14,5 @@ export async function POST(req: Request) {
     return json({ success: true, token: await signToken(user), user: publicUser(user) }, 201)
   })
 }
+
+export const dynamic = "force-dynamic"

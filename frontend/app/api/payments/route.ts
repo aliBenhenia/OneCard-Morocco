@@ -13,3 +13,5 @@ export async function GET(req: Request) {
     return json({ success: true, payments })
   })
 }
+
+export const dynamic = "force-dynamic"

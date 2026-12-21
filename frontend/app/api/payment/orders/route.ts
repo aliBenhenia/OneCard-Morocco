@@ -8,3 +8,5 @@ export async function GET(req: Request) {
     return json({ success: true, orders: await listOrders(user.id) })
   })
 }
+
+export const dynamic = "force-dynamic"

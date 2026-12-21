@@ -30,3 +30,5 @@ export async function POST(req: Request) {
     return json({ success: true, orderId: order.orderId, totalAmount: order.totalAmount })
   })
 }
+
+export const dynamic = "force-dynamic"
