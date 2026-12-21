@@ -23,7 +23,9 @@ const useMongo = () => Boolean(process.env.MONGODB_URI)
 
 async function blobs() {
   const { getStore } = await import("@netlify/blobs")
-  return getStore({ name: "onecard", consistency: "strong" })
+  // Strong reads only where Netlify provides an uncached endpoint; otherwise the default.
+  const strong = Boolean(process.env.NETLIFY_BLOBS_CONTEXT && JSON.parse(Buffer.from(process.env.NETLIFY_BLOBS_CONTEXT, "base64").toString()).uncachedEdgeURL)
+  return getStore(strong ? { name: "onecard", consistency: "strong" } : { name: "onecard" })
 }
 
 async function mongo() {
