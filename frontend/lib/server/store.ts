@@ -23,9 +23,21 @@ const useMongo = () => Boolean(process.env.MONGODB_URI)
 
 async function blobs() {
   const { getStore } = await import("@netlify/blobs")
-  // Strong reads only where Netlify provides an uncached endpoint; otherwise the default.
-  const strong = Boolean(process.env.NETLIFY_BLOBS_CONTEXT && JSON.parse(Buffer.from(process.env.NETLIFY_BLOBS_CONTEXT, "base64").toString()).uncachedEdgeURL)
-  return getStore(strong ? { name: "onecard", consistency: "strong" } : { name: "onecard" })
+  return getStore("onecard")
+}
+
+// Netlify Blobs reads can lag a few seconds behind writes, so recent writes
+// are also kept in memory for the life of the function instance.
+const recent = new Map<string, unknown>()
+async function readJSON<T>(key: string): Promise<T | null> {
+  const s = await blobs()
+  const v = (await s.get(key, { type: "json" })) as T | null
+  return v ?? ((recent.get(key) as T) || null)
+}
+async function writeJSON(key: string, value: unknown) {
+  recent.set(key, value)
+  const s = await blobs()
+  await s.setJSON(key, value)
 }
 
 async function mongo() {
@@ -49,9 +61,8 @@ export async function findUserByEmail(email: string): Promise<UserRecord | null>
     const u = await User.findOne({ email: e }).lean()
     return u ? fromMongoUser(u) : null
   }
-  const s = await blobs()
-  const id = await s.get(`email/${e}`)
-  return id ? ((await s.get(`user/${id}`, { type: "json" })) as UserRecord | null) : null
+  const ref = await readJSON<{ id: string }>(`email/${e}`)
+  return ref ? await readJSON<UserRecord>(`user/${ref.id}`) : null
 }
 
 export async function findUserById(id: string): Promise<UserRecord | null> {
@@ -60,8 +71,7 @@ export async function findUserById(id: string): Promise<UserRecord | null> {
     const u = await User.findById(id).lean().catch(() => null)
     return u ? fromMongoUser(u) : null
   }
-  const s = await blobs()
-  return ((await s.get(`user/${id}`, { type: "json" })) as UserRecord | null) ?? null
+  return readJSON<UserRecord>(`user/${id}`)
 }
 
 export async function createUser(data: Omit<UserRecord, "id" | "createdAt">): Promise<UserRecord> {
@@ -70,10 +80,9 @@ export async function createUser(data: Omit<UserRecord, "id" | "createdAt">): Pr
     const { User } = await mongo()
     return fromMongoUser(await User.create({ ...data, email }))
   }
-  const s = await blobs()
   const user: UserRecord = { ...data, email, id: randomUUID(), createdAt: new Date().toISOString() }
-  await s.setJSON(`user/${user.id}`, user)
-  await s.set(`email/${email}`, user.id)
+  await writeJSON(`user/${user.id}`, user)
+  await writeJSON(`email/${email}`, { id: user.id })
   return user
 }
 
@@ -83,10 +92,9 @@ export async function createOrder(order: Omit<OrderRecord, "createdAt">): Promis
     const o: any = await Order.create(order)
     return { ...order, createdAt: new Date(o.createdAt).toISOString() }
   }
-  const s = await blobs()
   const full: OrderRecord = { ...order, createdAt: new Date().toISOString() }
-  const list = ((await s.get(`orders/${order.userId}`, { type: "json" })) as OrderRecord[] | null) ?? []
-  await s.setJSON(`orders/${order.userId}`, [full, ...list].slice(0, 200))
+  const list = (await readJSON<OrderRecord[]>(`orders/${order.userId}`)) ?? []
+  await writeJSON(`orders/${order.userId}`, [full, ...list.filter((o) => o.orderId !== full.orderId)].slice(0, 200))
   return full
 }
 
@@ -96,20 +104,21 @@ export async function listOrders(userId: string): Promise<OrderRecord[]> {
     const rows: any[] = await Order.find({ userId }).sort({ createdAt: -1 }).limit(100).lean()
     return rows.map((o) => ({ ...o, _id: String(o._id), userId: String(o.userId), createdAt: new Date(o.createdAt).toISOString() }))
   }
-  const s = await blobs()
-  return ((await s.get(`orders/${userId}`, { type: "json" })) as OrderRecord[] | null) ?? []
+  return (await readJSON<OrderRecord[]>(`orders/${userId}`)) ?? []
 }
+
+let cachedSecret = ""
 
 /** JWT secret: from the environment, or created once and kept in Netlify Blobs. */
 export async function jwtSecret(): Promise<string> {
   if (process.env.JWT_SECRET) return process.env.JWT_SECRET
   if (useMongo()) throw new Error("JWT_SECRET is not set")
-  const s = await blobs()
-  const existing = await s.get("config/jwt-secret")
-  if (existing) return existing
+  if (cachedSecret) return cachedSecret
+  const existing = await readJSON<{ value: string }>("config/jwt-secret")
+  if (existing?.value) return (cachedSecret = existing.value)
   const created = randomBytes(48).toString("base64url")
-  await s.set("config/jwt-secret", created)
-  return created
+  await writeJSON("config/jwt-secret", { value: created })
+  return (cachedSecret = created)
 }
 
 export async function storageReady() {
@@ -117,7 +126,6 @@ export async function storageReady() {
     await connectDB()
     return "mongodb"
   }
-  const s = await blobs()
-  await s.get("config/jwt-secret")
+  await jwtSecret()
   return "netlify-blobs"
 }

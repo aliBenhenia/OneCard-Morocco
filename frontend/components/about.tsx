@@ -42,8 +42,8 @@ export function AboutPage() {
         <div className="mt-10 flex gap-3 items-start bg-blue-500/10 border border-blue-500/30 rounded-2xl p-5 text-blue-100">
           <Info className="h-5 w-5 shrink-0 mt-0.5" />
           <p className="text-sm leading-relaxed">
-            OneCard is a portfolio project by Ali Benhenia (Next.js, MongoDB, JWT auth). The catalog, accounts and orders are real data in
-            a real database, but checkout is simulated: no card details are asked for, nothing is charged and no codes are sent.
+            OneCard is a portfolio project by Ali Benhenia (Next.js, API routes, JWT auth). The catalog, accounts and orders are real data saved
+            on the server, but checkout is simulated: no card details are asked for, nothing is charged and no codes are sent.
           </p>
         </div>
       </div>

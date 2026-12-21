@@ -40,7 +40,7 @@ export function Footer() {
   const features = [
     { icon: Shield, text: "No card details asked" },
     { icon: Clock, text: "Order history in your profile" },
-    { icon: CreditCard, text: "Instant Delivery" },
+    { icon: CreditCard, text: "Prices in MAD" },
     { icon: Users, text: "Portfolio demo store" },
   ]
 
@@ -63,8 +63,7 @@ export function Footer() {
               <span className="text-white text-xl font-semibold">OneCard</span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Your trusted digital marketplace for gift cards, gaming credits, and mobile recharges. Fast, secure, and
-              reliable service since 2020.
+              A demo store for gift cards and game credits with prices in dirhams. Built by Ali Benhenia as a portfolio project.
             </p>
             <div className="space-y-2">
               <div className="flex items-center space-x-2 text-gray-400 text-sm">
@@ -170,15 +169,8 @@ export function Footer() {
       >
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="text-gray-400 text-sm">© 2024 OneCard. All rights reserved.</div>
-            <div className="flex items-center space-x-6">
-              <div className="flex items-center space-x-2">
-                <img src="/visa-application-process.png" alt="Visa" className="h-6" />
-                <img src="/mastercard-logo-abstract.png" alt="Mastercard" className="h-6" />
-                <img src="/paypal-digital-payment.png" alt="PayPal" className="h-6" />
-                <img src="/digital-wallet-payment.png" alt="Apple Pay" className="h-6" />
-              </div>
-            </div>
+            <div className="text-gray-400 text-sm">© 2026 OneCard demo · No real payments</div>
+            <a href="https://github.com/aliBenhenia/OneCard-Morocco" className="text-gray-400 hover:text-white text-sm">Source code on GitHub</a>
           </div>
         </div>
       </motion.div>

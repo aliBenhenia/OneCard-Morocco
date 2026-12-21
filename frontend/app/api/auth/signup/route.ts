@@ -11,6 +11,6 @@ export async function POST(req: Request) {
     if (confirmPassword !== undefined && password !== confirmPassword) return fail("The two passwords don't match.")
     if (await findUserByEmail(email)) return fail("An account with this email already exists. Try logging in.", 409)
     const user = await createUser({ firstName: firstName.trim(), lastName: lastName.trim(), email, password: await bcrypt.hash(password, 10) })
-    return json({ success: true, token: await signToken(user.id), user: publicUser(user) }, 201)
+    return json({ success: true, token: await signToken(user), user: publicUser(user) }, 201)
   })
 }

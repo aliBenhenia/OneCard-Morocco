@@ -8,6 +8,6 @@ export async function POST(req: Request) {
     if (!email || !password) return fail("Enter your email and password.")
     const user = await findUserByEmail(String(email))
     if (!user || !(await bcrypt.compare(password, user.password))) return fail("Wrong email or password.", 401)
-    return json({ success: true, token: await signToken(user.id), user: publicUser(user) })
+    return json({ success: true, token: await signToken(user), user: publicUser(user) })
   })
 }

@@ -2,8 +2,9 @@ import jwt from "jsonwebtoken"
 import { NextResponse } from "next/server"
 import { findUserById, jwtSecret, type UserRecord } from "./store"
 
-export async function signToken(userId: string) {
-  return jwt.sign({ userId }, await jwtSecret(), { expiresIn: "7d" })
+export async function signToken(user: UserRecord) {
+  const { id, firstName, lastName, email, createdAt } = user
+  return jwt.sign({ userId: id, firstName, lastName, email, createdAt }, await jwtSecret(), { expiresIn: "7d" })
 }
 
 export function json(data: unknown, status = 200) {
@@ -18,8 +19,13 @@ export async function currentUser(req: Request): Promise<UserRecord | null> {
   const header = req.headers.get("authorization") || ""
   if (!header.startsWith("Bearer ")) return null
   try {
-    const { userId } = jwt.verify(header.slice(7), await jwtSecret()) as { userId: string }
-    return await findUserById(userId)
+    const claims = jwt.verify(header.slice(7), await jwtSecret()) as any
+    const stored = await findUserById(claims.userId)
+    if (stored) return stored
+    // A brand-new account may not be readable everywhere yet: trust the signed token.
+    return claims.email
+      ? { id: claims.userId, firstName: claims.firstName, lastName: claims.lastName, email: claims.email, password: "", createdAt: claims.createdAt }
+      : null
   } catch {
     return null
   }
