@@ -21,10 +21,9 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: "DigitalCards - Premium Gift Cards & Gaming Credits",
+  title: "OneCard Morocco · Gift cards and game credits (demo store)",
   description:
-    "Your one-stop shop for digital gift cards, gaming credits, and entertainment vouchers. Instant delivery, secure payments.",
-  generator: "v0.app",
+    "A demo store for gift cards and gaming credits with prices in MAD: browse, sign up, check out and track orders. Portfolio project by Ali Benhenia.",
 }
 
 export default function RootLayout({
@@ -38,6 +37,9 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <CartProvider>
             <AuthProvider>
+              <div className="bg-blue-600 text-white text-center text-xs sm:text-sm px-4 py-2">
+                Demo store: create an account and place orders freely. Nothing is charged and no real codes are sent.
+              </div>
               <Navbar />
               {children}
             </AuthProvider>

@@ -20,17 +20,17 @@ export function HeroSection() {
     },
     {
       title: "Instant Digital Delivery",
-      subtitle: "Get your cards delivered instantly to your email",
+      subtitle: "Pick a card, check out, find the order in your profile",
       buttonText: "Shop Now",
       image: "https://placehold.co/600x400/4169E1/FFFFFF?text=Netflix+Gift",
       description: "Entertainment cards delivered in seconds"
     },
     {
-      title: "Best Prices Guaranteed",
-      subtitle: "Save up to 15% on all digital cards",
+      title: "Clear prices in dirhams",
+      subtitle: "Every price is shown in MAD, with the discount up front",
       buttonText: "View Deals",
       image: "https://placehold.co/600x400/32CD32/FFFFFF?text=Amazon+Gift",
-      description: "Exclusive discounts on top brands"
+      description: "No surprise fees at checkout"
     },
     {
       title: "Gaming Power Up",
@@ -239,10 +239,10 @@ export function HeroSection() {
           transition={{ duration: 0.6, delay: 0.8 }}
         >
           {[
-            { number: "1M+", label: "Happy Customers" },
-            { number: "500+", label: "Digital Products" },
-            { number: "24/7", label: "Support" },
-            { number: "15%", label: "Average Savings" }
+            { number: "12", label: "Cards and credits" },
+            { number: "5", label: "Categories" },
+            { number: "MAD", label: "Prices in dirhams" },
+            { number: "0 DH", label: "Charged: it's a demo" }
           ].map((stat, index) => (
             <div 
               key={index}

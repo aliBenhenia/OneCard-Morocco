@@ -287,11 +287,6 @@ export function ProductCard({
             </div>
 
             {/* Rating */}
-            <div className="absolute top-3 right-3 bg-black/70 backdrop-blur-sm rounded-lg px-2 py-1 flex items-center">
-              <Star className="h-3 w-3 text-yellow-400 fill-current mr-1" />
-              <span className="text-white text-xs font-medium">{rating}</span>
-              <span className="text-gray-400 text-xs ml-1">({reviewCount})</span>
-            </div>
           </div>
 
           {/* Content Section */}
@@ -315,14 +310,14 @@ export function ProductCard({
             {/* Price Section */}
             <div className="flex items-center justify-between">
               <div className="flex items-baseline space-x-2">
-                <span className="font-bold text-white text-xl">{price.toFixed(2)} ₽</span>
+                <span className="font-bold text-white text-xl">{price.toFixed(2)} MAD</span>
                 {originalPrice && (
-                  <span className="text-sm text-gray-400 line-through">{originalPrice.toFixed(2)} ₽</span>
+                  <span className="text-sm text-gray-400 line-through">{originalPrice.toFixed(2)} MAD</span>
                 )}
               </div>
               {originalPrice && discount && (
                 <span className="text-green-400 text-sm font-medium">
-                  Save {(originalPrice - price).toFixed(2)} ₽
+                  Save {(originalPrice - price).toFixed(2)} MAD
                 </span>
               )}
             </div>

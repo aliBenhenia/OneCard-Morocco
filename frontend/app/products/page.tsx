@@ -1,6 +1,8 @@
 // ```jsx
 "use client"
 
+import { catalog } from "@/lib/catalog"
+
 import { useState, useMemo, useEffect, useCallback } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { 
@@ -50,144 +52,13 @@ interface Product {
   originalPrice?: number
   image: string
   category: string
-  rating: number
-  reviews: number
   discount?: number
   isPopular?: boolean
   isNew?: boolean
   isFeatured?: boolean
 }
 
-const allProducts: Product[] = [
-  {
-    id: 1,
-    name: "Amazon (US) Gift Card - USD 50",
-    price: 195,
-    originalPrice: 220,
-    image: "/amazon-gift-card-orange.png",
-    category: "Shopping",
-    rating: 4.8,
-    reviews: 1247,
-    discount: 11,
-    isPopular: true,
-    isFeatured: true,
-  },
-  {
-    id: 2,
-    name: "Apple & iTunes Giftcard $100 (US Store)",
-    price: 363,
-    originalPrice: 400,
-    image: "/itunes-gift-card-pink.png",
-    category: "Entertainment",
-    rating: 4.9,
-    reviews: 892,
-    discount: 9,
-    isPopular: true,
-  },
-  {
-    id: 3,
-    name: "Razer Gold - $100 (Global)",
-    price: 355,
-    originalPrice: 375,
-    image: "/razer-gold-card.png",
-    category: "Gaming",
-    rating: 4.7,
-    reviews: 634,
-    discount: 5,
-    isFeatured: true,
-  },
-  {
-    id: 4,
-    name: "PlayStation Network $100 USD",
-    price: 365,
-    image: "/generic-game-store-gift-card.png",
-    category: "Gaming",
-    rating: 4.8,
-    reviews: 1156,
-    isNew: true,
-  },
-  {
-    id: 5,
-    name: "Google Play Gift Card $50",
-    price: 185,
-    image: "/google-play-gift-card.png",
-    category: "Mobile",
-    rating: 4.6,
-    reviews: 743,
-    isNew: true,
-    isPopular: true,
-  },
-  {
-    id: 6,
-    name: "Steam Wallet Code $100",
-    price: 375,
-    image: "/steam-wallet-card.png",
-    category: "Gaming",
-    rating: 4.9,
-    reviews: 2134,
-    isPopular: true,
-    isFeatured: true,
-  },
-  {
-    id: 7,
-    name: "Netflix Gift Card $50",
-    price: 195,
-    image: "/netflix-gift-card.png",
-    category: "Entertainment",
-    rating: 4.7,
-    reviews: 567,
-  },
-  {
-    id: 8,
-    name: "Xbox Live Gold 12 Months",
-    price: 299,
-    image: "/generic-gaming-subscription-card.png",
-    category: "Gaming",
-    rating: 4.8,
-    reviews: 891,
-    isNew: true,
-  },
-  {
-    id: 9,
-    name: "Spotify Premium Gift Card",
-    price: 149,
-    image: "/placeholder-aubap.png",
-    category: "Entertainment",
-    rating: 4.6,
-    reviews: 432,
-    isNew: true,
-  },
-  {
-    id: 10,
-    name: "PUBG Mobile UC 8100",
-    price: 299,
-    image: "/generic-mobile-game-currency-card.png",
-    category: "Mobile",
-    rating: 4.5,
-    reviews: 678,
-    isPopular: true,
-  },
-  {
-    id: 11,
-    name: "Fortnite V-Bucks 5000",
-    price: 199,
-    image: "/generic-game-currency-card.png",
-    category: "Gaming",
-    rating: 4.7,
-    reviews: 1023,
-    isPopular: true,
-  },
-  {
-    id: 12,
-    name: "Discord Nitro 1 Year",
-    price: 399,
-    image: "/placeholder-0mqxo.png",
-    category: "Services",
-    rating: 4.4,
-    reviews: 234,
-    isFeatured: true,
-  },
-]
+const allProducts: Product[] = catalog
 
 const categories = ["All", "Gaming", "Entertainment", "Shopping", "Mobile", "Services"]
 const sortOptions = [
@@ -195,7 +66,6 @@ const sortOptions = [
   { value: "featured", label: "Featured" },
   { value: "price-low", label: "Price: Low to High" },
   { value: "price-high", label: "Price: High to Low" },
-  { value: "rating", label: "Highest Rated" },
   { value: "newest", label: "Newest First" },
   { value: "discount", label: "Best Discount" },
 ]
@@ -234,7 +104,6 @@ export default function ProductsPage() {
     if (showOnlyPopular) filters.push("Popular")
     if (showOnlyFeatured) filters.push("Featured")
     if (selectedCategory !== "All") filters.push(selectedCategory)
-    if (minRating > 0) filters.push(`${minRating}+ Stars`)
     setActiveFilters(filters)
   }, [showOnlyDiscounted, showOnlyNew, showOnlyPopular, showOnlyFeatured, selectedCategory, minRating])
 
@@ -243,7 +112,7 @@ export default function ProductsPage() {
       const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase())
       const matchesCategory = selectedCategory === "All" || product.category === selectedCategory
       const matchesPrice = product.price >= priceRange[0] && product.price <= priceRange[1]
-      const matchesRating = product.rating >= minRating
+      const matchesRating = true
       const matchesDiscount = !showOnlyDiscounted || product.discount
       const matchesNew = !showOnlyNew || product.isNew
       const matchesPopular = !showOnlyPopular || product.isPopular
@@ -268,8 +137,6 @@ export default function ProductsPage() {
           return a.price - b.price
         case "price-high":
           return b.price - a.price
-        case "rating":
-          return b.rating - a.rating
         case "newest":
           return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0)
         case "featured":
@@ -278,7 +145,7 @@ export default function ProductsPage() {
           return (b.discount || 0) - (a.discount || 0)
         case "popular":
         default:
-          return (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0) || b.reviews - a.reviews
+          return (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0)
       }
     })
 
@@ -395,7 +262,7 @@ export default function ProductsPage() {
                 />
                 <div>
                   <h3 className="text-foreground font-medium line-clamp-2">{currentProduct.name}</h3>
-                  <p className="text-primary font-semibold">{currentProduct.price} ₽</p>
+                  <p className="text-primary font-semibold">{currentProduct.price} MAD</p>
                 </div>
               </div>
 
@@ -667,28 +534,9 @@ export default function ProductsPage() {
                       className="w-full"
                     />
                     <div className="flex justify-between text-sm text-muted-foreground">
-                      <span>{priceRange[0]} ₽</span>
-                      <span>{priceRange[1]} ₽</span>
+                      <span>{priceRange[0]} MAD</span>
+                      <span>{priceRange[1]} MAD</span>
                     </div>
-                  </div>
-
-                  {/* Minimum Rating */}
-                  <div className="space-y-3">
-                    <Label className="text-foreground font-medium flex items-center gap-2">
-                      <Star className="h-4 w-4" />
-                      Minimum Rating
-                    </Label>
-                    <Select value={minRating.toString()} onValueChange={(value) => setMinRating(Number(value))}>
-                      <SelectTrigger className="bg-muted border-input text-foreground">
-                        <SelectValue placeholder="Any Rating" />
-                      </SelectTrigger>
-                      <SelectContent className="bg-card border-border">
-                        <SelectItem value="0" className="text-foreground">Any Rating</SelectItem>
-                        <SelectItem value="4" className="text-foreground">4+ Stars</SelectItem>
-                        <SelectItem value="4.5" className="text-foreground">4.5+ Stars</SelectItem>
-                        <SelectItem value="4.8" className="text-foreground">4.8+ Stars</SelectItem>
-                      </SelectContent>
-                    </Select>
                   </div>
 
                   {/* Quick Filters */}
@@ -853,28 +701,16 @@ export default function ProductsPage() {
                         <h3 className="font-semibold text-foreground mb-2 line-clamp-2 group-hover:text-primary transition-colors">
                           {product.name}
                         </h3>
-                        <div className="flex items-center gap-2 mb-2">
-                          <div className="flex items-center">
-                            {[...Array(5)].map((_, i) => (
-                              <Star
-                                key={i}
-                                className={`h-4 w-4 ${i < Math.floor(product.rating) ? 'fill-yellow-400 text-yellow-400' : 'text-muted-foreground'}`}
-                              />
-                            ))}
-                            <span className="text-sm text-muted-foreground ml-1">{product.rating}</span>
-                          </div>
-                          <span className="text-xs text-muted-foreground">({product.reviews})</span>
-                        </div>
                         <div className="flex items-center justify-between mb-3">
                           <div className="flex items-center gap-2">
-                            <span className="text-xl font-bold text-foreground">{product.price} ₽</span>
+                            <span className="text-xl font-bold text-foreground">{product.price} MAD</span>
                             {product.originalPrice && (
-                              <span className="text-sm text-muted-foreground line-through">{product.originalPrice} ₽</span>
+                              <span className="text-sm text-muted-foreground line-through">{product.originalPrice} MAD</span>
                             )}
                           </div>
                           {product.discount && (
                             <Badge className="bg-green-500/20 text-green-600 border border-green-500/30">
-                              Save {product.originalPrice && (product.originalPrice - product.price).toFixed(2)} ₽
+                              Save {product.originalPrice && (product.originalPrice - product.price).toFixed(2)} MAD
                             </Badge>
                           )}
                         </div>
@@ -912,18 +748,6 @@ export default function ProductsPage() {
                                 <h3 className="font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
                                   {product.name}
                                 </h3>
-                                <div className="flex items-center gap-2 mb-2">
-                                  <div className="flex items-center">
-                                    {[...Array(5)].map((_, i) => (
-                                      <Star
-                                        key={i}
-                                        className={`h-4 w-4 ${i < Math.floor(product.rating) ? 'fill-yellow-400 text-yellow-400' : 'text-muted-foreground'}`}
-                                      />
-                                    ))}
-                                    <span className="text-sm text-muted-foreground ml-1">{product.rating}</span>
-                                  </div>
-                                  <span className="text-xs text-muted-foreground">({product.reviews} reviews)</span>
-                                </div>
                                 <div className="flex flex-wrap items-center gap-2">
                                   <Badge variant="outline" className="text-xs border-border text-foreground">
                                     {product.category}
@@ -935,16 +759,16 @@ export default function ProductsPage() {
                               </div>
                               <div className="text-right">
                                 <div className="flex items-center gap-2 mb-2">
-                                  <span className="text-2xl font-bold text-foreground">{product.price} ₽</span>
+                                  <span className="text-2xl font-bold text-foreground">{product.price} MAD</span>
                                   {product.originalPrice && (
                                     <span className="text-sm text-muted-foreground line-through">
-                                      {product.originalPrice} ₽
+                                      {product.originalPrice} MAD
                                     </span>
                                   )}
                                 </div>
                                 {product.discount && (
                                   <Badge className="bg-green-500/20 text-green-600 border border-green-500/30 mb-2">
-                                    Save {product.originalPrice && (product.originalPrice - product.price).toFixed(2)} ₽
+                                    Save {product.originalPrice && (product.originalPrice - product.price).toFixed(2)} MAD
                                   </Badge>
                                 )}
                                 <div className="flex gap-2">

@@ -170,7 +170,7 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
                         />
                         <div className="flex-1 min-w-0">
                           <h4 className="font-medium text-sm line-clamp-2 text-white mb-1">{item.name}</h4>
-                          <p className="text-blue-400 font-semibold text-sm">{item.price.toFixed(2)} ₽</p>
+                          <p className="text-blue-400 font-semibold text-sm">{item.price.toFixed(2)} MAD</p>
                           <p className="text-gray-500 text-xs">{item.category}</p>
                         </div>
                         <div className="flex flex-col items-end space-y-2">
@@ -203,7 +203,7 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
 
                           <div className="text-right">
                             <p className="text-xs text-gray-400">Total</p>
-                            <p className="text-sm font-bold text-white">{(item.price * item.quantity).toFixed(2)} ₽</p>
+                            <p className="text-sm font-bold text-white">{(item.price * item.quantity).toFixed(2)} MAD</p>
                           </div>
 
                           <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
@@ -232,7 +232,7 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
                   <div className="space-y-3">
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-gray-400">Subtotal:</span>
-                      <span className="text-white">{state.total.toFixed(2)} ₽</span>
+                      <span className="text-white">{state.total.toFixed(2)} MAD</span>
                     </div>
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-gray-400">Delivery:</span>
@@ -240,13 +240,13 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
                     </div>
                     <div className="flex justify-between items-center text-sm">
                       <span className="text-gray-400">Tax:</span>
-                      <span className="text-white">{(state.total * 0.05).toFixed(2)} ₽</span>
+                      <span className="text-white">{(state.total * 0.05).toFixed(2)} MAD</span>
                     </div>
                     <div className="border-t border-gray-600 pt-3">
                       <div className="flex justify-between items-center">
                         <span className="font-semibold text-white">Total:</span>
                         <span className="font-bold text-xl text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
-                          {(state.total * 1.05).toFixed(2)} ₽
+                          {(state.total * 1.05).toFixed(2)} MAD
                         </span>
                       </div>
                     </div>
@@ -259,8 +259,8 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
                       <span>Secure</span>
                     </div>
                     <div className="flex items-center gap-1 text-xs text-gray-400">
-                      <Star className="h-3 w-3 text-yellow-400 fill-current" />
-                      <span>4.9 Rating</span>
+                      <Star className="h-3 w-3 text-yellow-400" />
+                      <span>Demo checkout</span>
                     </div>
                     <div className="flex items-center gap-1 text-xs text-gray-400">
                       <Truck className="h-3 w-3 text-blue-400" />

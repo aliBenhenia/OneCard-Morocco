@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import {
   Facebook,
   Twitter,
-  Instagram,
+  Github,
   Youtube,
   Mail,
   Phone,
@@ -18,35 +18,30 @@ import Link from "next/link"
 
 export function Footer() {
   const socialLinks = [
-    { icon: Facebook, href: "#", label: "Facebook" },
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Instagram, href: "#", label: "Instagram" },
-    { icon: Youtube, href: "#", label: "YouTube" },
+    { icon: Github, href: "https://github.com/aliBenhenia", label: "GitHub" },
   ]
 
   const quickLinks = [
-    { name: "About Us", href: "/about" },
-    { name: "Contact", href: "/contact" },
-    { name: "FAQ", href: "/faq" },
-    { name: "Terms of Service", href: "/terms" },
-    { name: "Privacy Policy", href: "/privacy" },
-    { name: "Refund Policy", href: "/refund" },
+    { name: "All products", href: "/products" },
+    { name: "My orders", href: "/profile" },
+    { name: "Log in", href: "/login" },
+    { name: "Create an account", href: "/signup" },
+    { name: "Source code on GitHub", href: "https://github.com/aliBenhenia/OneCard-Morocco" },
   ]
 
   const categories = [
-    { name: "Gaming Cards", href: "/gaming" },
-    { name: "Mobile Recharge", href: "/mobile" },
-    { name: "Entertainment", href: "/entertainment" },
-    { name: "Shopping Cards", href: "/shopping" },
-    { name: "Subscriptions", href: "/subscriptions" },
-    { name: "Digital Wallets", href: "/wallets" },
+    { name: "Gaming", href: "/products" },
+    { name: "Entertainment", href: "/products" },
+    { name: "Shopping", href: "/products" },
+    { name: "Mobile", href: "/products" },
+    { name: "Services", href: "/products" },
   ]
 
   const features = [
-    { icon: Shield, text: "Secure Payments" },
-    { icon: Clock, text: "24/7 Support" },
+    { icon: Shield, text: "No card details asked" },
+    { icon: Clock, text: "Order history in your profile" },
     { icon: CreditCard, text: "Instant Delivery" },
-    { icon: Users, text: "Trusted by 1M+" },
+    { icon: Users, text: "Portfolio demo store" },
   ]
 
   return (
@@ -74,15 +69,11 @@ export function Footer() {
             <div className="space-y-2">
               <div className="flex items-center space-x-2 text-gray-400 text-sm">
                 <Mail className="h-4 w-4" />
-                <span>support@onecard.com</span>
-              </div>
-              <div className="flex items-center space-x-2 text-gray-400 text-sm">
-                <Phone className="h-4 w-4" />
-                <span>+1 (555) 123-4567</span>
+                <span>Demo by Ali Benhenia</span>
               </div>
               <div className="flex items-center space-x-2 text-gray-400 text-sm">
                 <MapPin className="h-4 w-4" />
-                <span>San Francisco, CA</span>
+                <span>Built in Morocco</span>
               </div>
             </div>
           </motion.div>
