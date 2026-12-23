@@ -16,7 +16,7 @@ export function HeroSection() {
     {
       title: "Game credit in a few clicks",
       subtitle: "Google Play, PUBG UC, Razer Gold and more",
-      buttonText: "Shop mobile",
+      buttonText: "See mobile cards",
       href: "/products?category=Mobile",
       image: "/google-play-gift-card.png",
       description: "Prices in dirhams, discount shown up front"
@@ -24,7 +24,7 @@ export function HeroSection() {
     {
       title: "Your code, right after checkout",
       subtitle: "Pick a card, check out, find the order in your profile",
-      buttonText: "Shop Now",
+      buttonText: "Browse cards",
       href: "/products?category=Entertainment",
       image: "/netflix-gift-card.png",
       description: "Netflix, iTunes and Spotify cards"
@@ -32,7 +32,7 @@ export function HeroSection() {
     {
       title: "Clear prices in dirhams",
       subtitle: "Every price is shown in MAD, with the discount up front",
-      buttonText: "View Deals",
+      buttonText: "See the discounts",
       href: "/products?category=Shopping",
       image: "/amazon-gift-card.png",
       description: "No surprise fees at checkout"
@@ -40,7 +40,7 @@ export function HeroSection() {
     {
       title: "Gaming Power Up",
       subtitle: "Steam, PlayStation and Discord Nitro, priced in dirhams",
-      buttonText: "Explore Gaming",
+      buttonText: "See gaming cards",
       href: "/products?category=Gaming",
       image: "/playstation-gift-card.png",
       description: "Pick an amount, pay, done"
@@ -205,11 +205,11 @@ export function HeroSection() {
                     
                     {/* Floating Elements */}
                     <div className="absolute -top-4 -right-4 w-24 h-24 bg-amber-400 text-black rounded-2xl shadow-xl flex items-center justify-center rotate-12">
-                      <span className="text-white font-bold text-xl">MAD</span>
+                      <span className="text-black font-bold text-xl">MAD</span>
                     </div>
                     
                     <div className="absolute -bottom-6 -left-6 w-20 h-20 bg-white text-black rounded-full shadow-xl flex items-center justify-center">
-                      <span className="text-white font-bold">NEW</span>
+                      <span className="text-black font-bold">NEW</span>
                     </div>
                   </div>
                 </motion.div>
