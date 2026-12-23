@@ -22,7 +22,7 @@ export function HeroSection() {
       description: "Prices in dirhams, discount shown up front"
     },
     {
-      title: "Instant Digital Delivery",
+      title: "Your code, right after checkout",
       subtitle: "Pick a card, check out, find the order in your profile",
       buttonText: "Shop Now",
       href: "/products?category=Entertainment",
@@ -39,11 +39,11 @@ export function HeroSection() {
     },
     {
       title: "Gaming Power Up",
-      subtitle: "Level up with gaming credits & subscriptions",
+      subtitle: "Steam, PlayStation and Discord Nitro, priced in dirhams",
       buttonText: "Explore Gaming",
       href: "/products?category=Gaming",
       image: "/playstation-gift-card.png",
-      description: "All your gaming needs in one place"
+      description: "Pick an amount, pay, done"
     }
   ]
 
@@ -88,7 +88,7 @@ export function HeroSection() {
   }
 
   return (
-    <section className="relative bg-gradient-to-r from-purple-900 via-purple-800 to-indigo-900 py-16 px-4 overflow-hidden">
+    <section className="relative bg-[#121212] py-16 px-4 overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-10 left-10 w-64 h-64 bg-purple-500 rounded-full blur-3xl"></div>
@@ -99,7 +99,7 @@ export function HeroSection() {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Slider Container */}
         <div 
-          className="relative bg-gradient-to-br from-gray-900/30 to-gray-800/20 backdrop-blur-sm rounded-3xl border border-white/10 overflow-hidden"
+          className="relative bg-[#1b1b1b] rounded-3xl border border-white/10 overflow-hidden"
           onMouseEnter={stopAutoPlay}
           onMouseLeave={startAutoPlay}
         >
@@ -179,7 +179,7 @@ export function HeroSection() {
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                     >
-                      <Button asChild className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white px-8 py-4 text-lg rounded-full shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 mt-4">
+                      <Button asChild className="bg-amber-400 hover:bg-amber-300 text-black px-8 py-4 text-lg rounded-full transition-colors mt-4">
                         <Link href={slides[currentSlide].href}>{slides[currentSlide].buttonText}</Link>
                       </Button>
                     </motion.div>
@@ -204,11 +204,11 @@ export function HeroSection() {
                     </div>
                     
                     {/* Floating Elements */}
-                    <div className="absolute -top-4 -right-4 w-24 h-24 bg-gradient-to-r from-pink-500 to-rose-500 rounded-2xl shadow-xl flex items-center justify-center rotate-12">
+                    <div className="absolute -top-4 -right-4 w-24 h-24 bg-amber-400 text-black rounded-2xl shadow-xl flex items-center justify-center rotate-12">
                       <span className="text-white font-bold text-xl">MAD</span>
                     </div>
                     
-                    <div className="absolute -bottom-6 -left-6 w-20 h-20 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full shadow-xl flex items-center justify-center">
+                    <div className="absolute -bottom-6 -left-6 w-20 h-20 bg-white text-black rounded-full shadow-xl flex items-center justify-center">
                       <span className="text-white font-bold">NEW</span>
                     </div>
                   </div>
@@ -251,9 +251,9 @@ export function HeroSection() {
           ].map((stat, index) => (
             <div 
               key={index}
-              className="bg-gradient-to-br from-gray-900/40 to-gray-800/30 backdrop-blur-sm rounded-xl p-4 border border-white/10 text-center"
+              className="bg-[#1b1b1b] rounded-xl p-4 border border-white/10 text-center"
             >
-              <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+              <div className="text-2xl font-bold text-amber-400">
                 {stat.number}
               </div>
               <div className="text-gray-300 text-sm">{stat.label}</div>

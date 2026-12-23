@@ -25,12 +25,12 @@ export function CategoryIcons() {
             href={`/products?category=${encodeURIComponent(name)}`}
             className="group bg-[#2a2a2a] border border-gray-700 hover:border-gray-500 rounded-2xl p-5 transition-colors"
           >
-            <span className={`w-12 h-12 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center text-white mb-3 group-hover:scale-105 transition-transform`}>
+            <span className={`w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-amber-400 mb-3 group-hover:scale-105 transition-transform`}>
               <Icon className="h-6 w-6" />
             </span>
             <span className="block text-white font-semibold">{name}</span>
             <span className="block text-xs text-gray-400 mt-1">{hint}</span>
-            <span className="block text-xs text-gray-500 mt-2">{counts[name] || 0} cards</span>
+            <span className="block text-xs text-gray-500 mt-2">{counts[name] || 0} {counts[name] === 1 ? 'card' : 'cards'}</span>
           </Link>
         ))}
       </div>

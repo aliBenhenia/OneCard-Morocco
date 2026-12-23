@@ -210,7 +210,7 @@ export default function ProfilePage() {
           <p className="text-gray-300 mb-4">{error}</p>
           <Button 
             onClick={() => window.location.reload()}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
+            className="bg-amber-400 hover:bg-amber-300 text-black px-4 py-2 rounded-lg transition-colors"
           >
             Try Again
           </Button>
@@ -253,7 +253,7 @@ export default function ProfilePage() {
                     <Skeleton className="h-16 w-16 rounded-full" />
                   ) : (
                     <div className="relative">
-                      <div className="bg-gradient-to-r from-blue-500 to-purple-500 rounded-full w-16 h-16 flex items-center justify-center">
+                      <div className="bg-amber-400 hover:bg-amber-300 text-black rounded-full w-16 h-16 flex items-center justify-center">
                         <User className="h-8 w-8 text-white" />
                       </div>
                       <div className="absolute bottom-0 right-0 bg-green-500 rounded-full p-1 border-2 border-background">

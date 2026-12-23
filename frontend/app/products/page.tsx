@@ -356,7 +356,7 @@ export default function ProductsPage() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
             <div>
               <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">All Products</h1>
-              <p className="text-muted-foreground">Discover our complete collection of digital gift cards</p>
+              <p className="text-muted-foreground">Every card in the shop, with prices in dirhams</p>
             </div>
             <div className="text-right">
               <div className="text-2xl md:text-3xl font-bold text-primary">
@@ -725,7 +725,7 @@ export default function ProductsPage() {
                             className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
                           >
                             <ShoppingCart className="h-4 w-4 mr-2" />
-                            Add to Cart
+                            Add to cart
                           </Button>
                           <Button
                             size="icon"
@@ -782,7 +782,7 @@ export default function ProductsPage() {
                                     className="bg-primary hover:bg-primary/90 text-primary-foreground"
                                   >
                                     <ShoppingCart className="h-4 w-4 mr-2" />
-                                    Add to Cart
+                                    Add to cart
                                   </Button>
                                   <Button
                                     size="icon"

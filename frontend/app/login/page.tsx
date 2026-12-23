@@ -50,8 +50,8 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 text-white hover:text-blue-400 transition-colors">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+          <Link href="/" className="inline-flex items-center gap-2 text-white hover:text-amber-400 transition-colors">
+            <div className="w-8 h-8 bg-amber-400 text-black rounded-lg flex items-center justify-center">
               <ShoppingCart className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-bold">OneCard</span>
@@ -114,13 +114,13 @@ export default function LoginPage() {
                 </div>
               </div>
               <div className="flex items-center justify-between">
-                <Link href="/forgot-password" className="text-sm text-blue-400 hover:text-blue-300">
+                <Link href="/forgot-password" className="text-sm text-amber-400 hover:text-amber-300">
                   Forgot password?
                 </Link>
               </div>
               <Button 
                 type="submit" 
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white" 
+                className="w-full bg-amber-400 hover:bg-amber-300 text-black" 
                 disabled={isLoading}
               >
                 {isLoading ? "Signing in..." : "Sign in"}
@@ -129,7 +129,7 @@ export default function LoginPage() {
 
             <div className="text-center text-sm text-gray-400">
               Don't have an account?{" "}
-              <Link href="/signup" className="text-blue-400 hover:text-blue-300 font-medium">
+              <Link href="/signup" className="text-amber-400 hover:text-amber-300 font-medium">
                 Sign up
               </Link>
             </div>

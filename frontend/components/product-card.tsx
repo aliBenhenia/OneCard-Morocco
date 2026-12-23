@@ -227,28 +227,28 @@ export function ProductCard({
         )}
       </AnimatePresence>
 
-      <Card className="group relative overflow-hidden hover:shadow-2xl transition-all duration-500 bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] border border-gray-700 rounded-xl">
+      <Card className="group relative overflow-hidden hover:shadow-2xl transition-all duration-500 bg-[#1b1b1b] border border-white/10 rounded-xl">
         {/* Badges */}
         <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
           {discount && (
-            <Badge className="bg-gradient-to-r from-red-500 to-pink-500 text-white text-xs px-2 py-1 rounded-full flex items-center shadow-lg">
+            <Badge className="bg-red-500 text-white text-xs px-2 py-1 rounded-full flex items-center shadow-lg">
               -{discount}%
             </Badge>
           )}
           {featured && (
-            <Badge className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white text-xs px-2 py-1 rounded-full flex items-center shadow-lg">
+            <Badge className="bg-amber-400 text-black text-xs px-2 py-1 rounded-full flex items-center shadow-lg">
               <Award className="h-3 w-3 mr-1" />
               Featured
             </Badge>
           )}
           {trending && (
-            <Badge className="bg-gradient-to-r from-blue-500 to-cyan-500 text-white text-xs px-2 py-1 rounded-full flex items-center shadow-lg">
+            <Badge className="bg-white text-black text-xs px-2 py-1 rounded-full flex items-center shadow-lg">
               <Zap className="h-3 w-3 mr-1" />
               Trending
             </Badge>
           )}
           {badge && (
-            <Badge className="bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs px-2 py-1 rounded-full shadow-lg">
+            <Badge className="bg-white/15 text-white text-xs px-2 py-1 rounded-full shadow-lg">
               {badge}
             </Badge>
           )}
@@ -298,7 +298,7 @@ export function ProductCard({
             </div>
 
             {/* Product Name */}
-            <h3 className="font-semibold text-white text-base line-clamp-2 group-hover:text-blue-400 transition-colors duration-200">
+            <h3 className="font-semibold text-white text-base line-clamp-2 group-hover:text-amber-400 transition-colors duration-200">
               {name}
             </h3>
 
@@ -334,7 +334,7 @@ export function ProductCard({
                 whileTap={{ scale: 0.98 }}
               >
                 {isInCart ? (
-                  <div className="flex items-center bg-blue-600 rounded-lg overflow-hidden">
+                  <div className="flex items-center bg-amber-400 text-black rounded-lg overflow-hidden">
                     <Button
                       onClick={handleRemoveFromCart}
                       className="bg-red-500 hover:bg-red-600 text-white px-3 py-2 h-10 rounded-none"
@@ -345,7 +345,7 @@ export function ProductCard({
                     <span className="text-white px-3 font-medium">{itemQuantity}</span>
                     <Button
                       onClick={handleAddToCart}
-                      className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 h-10 rounded-none"
+                      className="bg-amber-400 hover:bg-amber-300 text-black px-3 py-2 h-10 rounded-none"
                       size="sm"
                       disabled={isAdding}
                     >
@@ -365,11 +365,11 @@ export function ProductCard({
                   <Button
                     onClick={handleAddToCart}
                     disabled={isAdding || stock === 0}
-                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white text-sm py-2 px-4 rounded-lg disabled:opacity-50 transition-all duration-200 shadow-lg hover:shadow-xl"
+                    className="w-full bg-amber-400 hover:bg-amber-300 text-black font-semibold text-sm py-2 px-4 rounded-lg disabled:opacity-50 transition-colors"
                     size="sm"
                   >
                     <ShoppingCart className="h-4 w-4 mr-2" />
-                    {isAdding ? "Adding..." : stock === 0 ? "Out of Stock" : "Add to Cart"}
+                    {isAdding ? "Adding..." : stock === 0 ? "Out of Stock" : "Add to cart"}
                   </Button>
                 )}
               </motion.div>
@@ -382,11 +382,11 @@ export function ProductCard({
                 <Button
                   onClick={handleBuyNow}
                   disabled={stock === 0}
-                  className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white text-sm py-2 px-4 rounded-lg disabled:opacity-50 transition-all duration-200 shadow-lg hover:shadow-xl"
+                  className="w-full bg-transparent border border-white/20 hover:bg-white/10 text-white text-sm py-2 px-4 rounded-lg disabled:opacity-50 transition-colors"
                   size="sm"
                 >
                   <Zap className="h-4 w-4 mr-2" />
-                  Buy Now
+                  Buy now
                 </Button>
               </motion.div>
             </div>
@@ -394,7 +394,7 @@ export function ProductCard({
         </CardContent>
 
         {/* Hover Glow Effect */}
-        <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-500/0 via-purple-500/0 to-pink-500/0 group-hover:from-blue-500/10 group-hover:via-purple-500/10 group-hover:to-pink-500/10 transition-all duration-500 pointer-events-none"></div>
+        <div className="absolute inset-0 rounded-xl ring-0 group-hover:ring-1 ring-amber-400/40 transition-all duration-300 pointer-events-none"></div>
       </Card>
     </motion.div>
   )

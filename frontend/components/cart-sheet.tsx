@@ -46,7 +46,7 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent className="w-full sm:max-w-lg bg-gradient-to-br from-[#1a1a1a] to-[#2a2a2a] border-gray-700 overflow-hidden">
+      <SheetContent className="w-full sm:max-w-lg bg-[#161616] border-gray-700 overflow-hidden">
         <motion.div
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -59,7 +59,7 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
                 <div className="relative">
                   <ShoppingBag className="h-5 w-5" />
                   {state.itemCount > 0 && (
-                    <Badge className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs bg-gradient-to-r from-blue-500 to-purple-500 border-0">
+                    <Badge className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs bg-amber-400 text-black border-0">
                       {state.itemCount}
                     </Badge>
                   )}
@@ -105,7 +105,7 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button 
                     onClick={onClose} 
-                    className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-2 rounded-full shadow-lg"
+                    className="bg-amber-400 hover:bg-amber-300 text-black px-6 py-2 rounded-full"
                   >
                     Continue Shopping
                   </Button>
@@ -115,7 +115,7 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
               <>
                 {/* Cart Summary */}
                 <motion.div 
-                  className="flex items-center justify-between py-3 px-4 bg-gradient-to-r from-blue-600/10 to-purple-600/10 border border-gray-700 rounded-lg mb-4"
+                  className="flex items-center justify-between py-3 px-4 bg-white/5 border border-gray-700 rounded-lg mb-4"
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3 }}
@@ -125,8 +125,8 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
                     <span className="text-green-400 text-sm font-medium">Free Delivery</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Shield className="h-4 w-4 text-blue-400" />
-                    <span className="text-blue-400 text-sm font-medium">100% Secure</span>
+                    <Shield className="h-4 w-4 text-amber-400" />
+                    <span className="text-amber-400 text-sm font-medium">100% Secure</span>
                   </div>
                 </motion.div>
 
@@ -170,7 +170,7 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
                         />
                         <div className="flex-1 min-w-0">
                           <h4 className="font-medium text-sm line-clamp-2 text-white mb-1">{item.name}</h4>
-                          <p className="text-blue-400 font-semibold text-sm">{item.price.toFixed(2)} MAD</p>
+                          <p className="text-amber-400 font-semibold text-sm">{item.price.toFixed(2)} MAD</p>
                           <p className="text-gray-500 text-xs">{item.category}</p>
                         </div>
                         <div className="flex flex-col items-end space-y-2">
@@ -224,7 +224,7 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
 
                 {/* Order Summary */}
                 <motion.div 
-                  className="border-t border-gray-700 pt-4 space-y-4 bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] p-4 rounded-xl shadow-lg"
+                  className="border-t border-gray-700 pt-4 space-y-4 bg-[#1f1f1f] p-4 rounded-xl"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: 0.1 }}
@@ -245,7 +245,7 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
                     <div className="border-t border-gray-600 pt-3">
                       <div className="flex justify-between items-center">
                         <span className="font-semibold text-white">Total:</span>
-                        <span className="font-bold text-xl text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+                        <span className="font-bold text-xl text-amber-400">
                           {(state.total * 1.05).toFixed(2)} MAD
                         </span>
                       </div>
@@ -263,7 +263,7 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
                       <span>Demo checkout</span>
                     </div>
                     <div className="flex items-center gap-1 text-xs text-gray-400">
-                      <Truck className="h-3 w-3 text-blue-400" />
+                      <Truck className="h-3 w-3 text-amber-400" />
                       <span>Instant</span>
                     </div>
                   </div>
@@ -272,7 +272,7 @@ export function CartSheet({ isOpen, onClose }: CartSheetProps) {
                   <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                     <Button
                       onClick={goToPayment}
-                      className="w-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 hover:from-blue-700 hover:via-purple-700 hover:to-pink-700 text-white font-medium py-3 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                      className="w-full bg-amber-400 hover:bg-amber-300 text-black font-semibold py-3 rounded-lg transition-colors"
                     >
                       <CreditCard className="h-4 w-4 mr-2" />
                       Proceed to Secure Checkout

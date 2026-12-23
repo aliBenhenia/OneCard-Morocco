@@ -60,7 +60,7 @@ export default function PaymentPage() {
             This is a demo store, so no money was taken and no real code is sent.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button asChild className="bg-blue-600 hover:bg-blue-700 text-white">
+            <Button asChild className="bg-amber-400 hover:bg-amber-300 text-black">
               <Link href="/profile">See my orders</Link>
             </Button>
             <Button asChild variant="outline" className="border-gray-600 text-white bg-transparent hover:bg-gray-800">
@@ -85,7 +85,7 @@ export default function PaymentPage() {
             <ShoppingBag className="w-10 h-10 text-gray-500 mx-auto mb-4" />
             <p className="text-white text-lg font-semibold mb-2">Your cart is empty</p>
             <p className="text-gray-400 mb-6">Add a gift card or game credit to check out.</p>
-            <Button asChild className="bg-blue-600 hover:bg-blue-700 text-white">
+            <Button asChild className="bg-amber-400 hover:bg-amber-300 text-black">
               <Link href="/products">Browse products</Link>
             </Button>
           </div>
@@ -133,7 +133,7 @@ export default function PaymentPage() {
               {signedIn === false ? (
                 <div className="space-y-3">
                   <p className="text-gray-300 text-sm">Log in or create a free account to place your order.</p>
-                  <Button asChild className="w-full bg-blue-600 hover:bg-blue-700 text-white">
+                  <Button asChild className="w-full bg-amber-400 hover:bg-amber-300 text-black">
                     <Link href="/login">Log in</Link>
                   </Button>
                   <Button asChild variant="outline" className="w-full border-gray-600 text-white bg-transparent hover:bg-gray-800">
@@ -144,7 +144,7 @@ export default function PaymentPage() {
                 <Button
                   onClick={placeOrder}
                   disabled={status === "processing" || signedIn === null}
-                  className="w-full h-12 bg-blue-600 hover:bg-blue-700 text-white text-base"
+                  className="w-full h-12 bg-amber-400 hover:bg-amber-300 text-black text-base"
                 >
                   {status === "processing" ? (
                     <>

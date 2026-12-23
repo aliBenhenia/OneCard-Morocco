@@ -31,7 +31,7 @@ export function AboutPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.08 }}
             >
-              <div className="w-12 h-12 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center mb-4">{s.icon}</div>
+              <div className="w-12 h-12 rounded-xl bg-amber-400/15 text-amber-400 flex items-center justify-center mb-4">{s.icon}</div>
               <p className="text-sm text-gray-500 mb-1">Step {i + 1}</p>
               <h3 className="text-lg font-semibold text-white mb-2">{s.title}</h3>
               <p className="text-gray-400 text-sm leading-relaxed">{s.text}</p>

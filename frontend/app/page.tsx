@@ -37,7 +37,7 @@ export default function HomePage() {
         }
       } catch (err) {
         console.error("Error fetching products:", err)
-        setError("Failed to load products. Please try again later.")
+        setError("We couldn't reach the shop. Check your connection and try again.")
       } finally {
         setIsLoading(false)
         // Simulate minimum loading time for better UX
@@ -66,11 +66,11 @@ export default function HomePage() {
     return (
       <div className="min-h-screen bg-[#1a1a1a] flex items-center justify-center">
         <div className="text-center p-8 bg-red-900/20 border border-red-700 rounded-xl max-w-md">
-          <h2 className="text-xl font-bold text-white mb-2">Oops! Something went wrong</h2>
+          <h2 className="text-xl font-bold text-white mb-2">The shop didn't load</h2>
           <p className="text-gray-300 mb-4">{error}</p>
           <button 
             onClick={() => window.location.reload()}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors"
+            className="bg-amber-400 hover:bg-amber-300 text-black px-4 py-2 rounded-lg transition-colors"
           >
             Try Again
           </button>
@@ -101,7 +101,7 @@ export default function HomePage() {
           <HeroSection />
           <CategoryIcons />
           <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <ProductSlider title="Offers you can't miss" products={offersProducts} />
+            <ProductSlider title="Discounted right now" products={offersProducts} />
             <ProductSlider title="Recently added" products={recentlyAdded} />
           </main>
         </>

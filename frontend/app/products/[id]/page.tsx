@@ -32,8 +32,8 @@ function ProductTile({ item }: { item: Product }) {
       <div className="bg-gray-800 rounded-lg h-32 mb-3 overflow-hidden">
         <img src={item.image} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
       </div>
-      <h3 className="text-sm font-semibold text-white truncate group-hover:text-blue-400">{item.name}</h3>
-      <p className="text-blue-400 font-bold text-sm mt-1">{mad(item.price)}</p>
+      <h3 className="text-sm font-semibold text-white truncate group-hover:text-amber-400">{item.name}</h3>
+      <p className="text-amber-400 font-bold text-sm mt-1">{mad(item.price)}</p>
     </Link>
   )
 }
@@ -64,7 +64,7 @@ export default function ProductPage() {
       <div className="min-h-[60vh] bg-[#1a1a1a] flex flex-col items-center justify-center text-center px-4">
         <h1 className="text-2xl font-bold text-white mb-2">This card isn&apos;t in the store</h1>
         <p className="text-gray-400 mb-6">It may have been removed. Have a look at the rest of the catalog.</p>
-        <Link href="/products" className="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white">
+        <Link href="/products" className="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black">
           Browse all cards
         </Link>
       </div>
@@ -131,7 +131,7 @@ export default function ProductPage() {
             <ul className="grid sm:grid-cols-2 gap-3 mb-8">
               {HIGHLIGHTS.map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-center gap-2 text-sm text-gray-300">
-                  <Icon className="h-4 w-4 text-blue-400 shrink-0" /> {text}
+                  <Icon className="h-4 w-4 text-amber-400 shrink-0" /> {text}
                 </li>
               ))}
             </ul>
@@ -162,7 +162,7 @@ export default function ProductPage() {
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 onClick={addToCart}
-                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 font-semibold"
+                className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-semibold"
               >
                 {added ? <Check className="h-5 w-5" /> : <ShoppingCart className="h-5 w-5" />}
                 {added ? "Added to cart" : "Add to cart"}
@@ -191,7 +191,7 @@ export default function ProductPage() {
           <ol className="space-y-3">
             {STEPS.map((s, i) => (
               <li key={s} className="flex gap-3 text-gray-300">
-                <span className="w-7 h-7 rounded-full bg-blue-600 text-white text-sm font-semibold flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-full bg-amber-400 text-black text-sm font-semibold flex items-center justify-center shrink-0">
                   {i + 1}
                 </span>
                 {s}

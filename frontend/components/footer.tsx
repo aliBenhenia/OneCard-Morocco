@@ -148,7 +148,7 @@ export function Footer() {
                       href={social.href}
                       whileHover={{ scale: 1.1, y: -2 }}
                       whileTap={{ scale: 0.9 }}
-                      className="w-10 h-10 bg-gray-800 hover:bg-blue-600 rounded-full flex items-center justify-center transition-colors"
+                      className="w-10 h-10 bg-gray-800 hover:bg-amber-400 hover:text-black rounded-full flex items-center justify-center transition-colors"
                     >
                       <IconComponent className="h-5 w-5 text-gray-400 hover:text-white" />
                     </motion.a>

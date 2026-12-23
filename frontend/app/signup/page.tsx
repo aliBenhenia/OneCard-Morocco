@@ -75,8 +75,8 @@ export default function SignupPage() {
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 text-white hover:text-blue-400 transition-colors">
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+          <Link href="/" className="inline-flex items-center gap-2 text-white hover:text-amber-400 transition-colors">
+            <div className="w-8 h-8 bg-amber-400 text-black rounded-lg flex items-center justify-center">
               <ShoppingCart className="w-5 h-5 text-white" />
             </div>
             <span className="text-xl font-bold">OneCard</span>
@@ -202,15 +202,15 @@ export default function SignupPage() {
                     setAgreeToTerms(checked)
                     if (error && checked) setError("")
                   }}
-                  className="border-gray-600 data-[state=checked]:bg-blue-600"
+                  className="border-gray-600 data-[state=checked]:bg-amber-400"
                 />
                 <Label htmlFor="terms" className="text-sm text-gray-400">
                   I agree to the{" "}
-                  <Link href="/terms" className="text-blue-400 hover:text-blue-300">
+                  <Link href="/terms" className="text-amber-400 hover:text-amber-300">
                     Terms of Service
                   </Link>{" "}
                   and{" "}
-                  <Link href="/privacy" className="text-blue-400 hover:text-blue-300">
+                  <Link href="/privacy" className="text-amber-400 hover:text-amber-300">
                     Privacy Policy
                   </Link>
                 </Label>
@@ -218,7 +218,7 @@ export default function SignupPage() {
 
               <Button 
                 type="submit" 
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white" 
+                className="w-full bg-amber-400 hover:bg-amber-300 text-black" 
                 disabled={isLoading}
               >
                 {isLoading ? "Creating account..." : "Create account"}
@@ -227,7 +227,7 @@ export default function SignupPage() {
 
             <div className="text-center text-sm text-gray-400">
               Already have an account?{" "}
-              <Link href="/login" className="text-blue-400 hover:text-blue-300 font-medium">
+              <Link href="/login" className="text-amber-400 hover:text-amber-300 font-medium">
                 Sign in
               </Link>
             </div>

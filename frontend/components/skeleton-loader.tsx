@@ -66,7 +66,7 @@ export function CategoryIconSkeleton() {
 
 export function HeroSkeleton() {
   return (
-    <div className="bg-gradient-to-r from-purple-900/20 to-blue-900/20 rounded-2xl p-8 mb-8">
+    <div className="bg-white/5 rounded-2xl p-8 mb-8">
       <div className="flex items-center justify-between">
         <div className="space-y-4">
           <Skeleton className="h-8 w-64" />

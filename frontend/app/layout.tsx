@@ -37,7 +37,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <CartProvider>
             <AuthProvider>
-              <div className="bg-blue-600 text-white text-center text-xs sm:text-sm px-4 py-2">
+              <div className="bg-amber-400 text-black text-center text-xs sm:text-sm px-4 py-2">
                 Demo store: create an account and place orders freely. Nothing is charged and no real codes are sent.
               </div>
               <Navbar />

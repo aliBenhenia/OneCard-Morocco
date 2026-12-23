@@ -142,7 +142,7 @@ export function Navbar() {
             >
               <ShoppingCart className="h-5 w-5" />
               {state.itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-blue-600 text-white text-xs flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-amber-400 text-black text-xs flex items-center justify-center">
                   {state.itemCount}
                 </span>
               )}
@@ -162,7 +162,7 @@ export function Navbar() {
                 <Link href="/login" className="px-3 py-2 text-sm text-gray-200 hover:text-white">
                   Log in
                 </Link>
-                <Link href="/signup" className="px-4 py-2 text-sm rounded-lg bg-blue-600 hover:bg-blue-700 text-white">
+                <Link href="/signup" className="px-4 py-2 text-sm rounded-lg bg-amber-400 hover:bg-amber-300 text-black">
                   Sign up
                 </Link>
               </div>
@@ -200,7 +200,7 @@ export function Navbar() {
                 <Link href="/login" className="flex-1 text-center py-2 rounded-lg border border-gray-700 text-gray-200">
                   Log in
                 </Link>
-                <Link href="/signup" className="flex-1 text-center py-2 rounded-lg bg-blue-600 text-white">
+                <Link href="/signup" className="flex-1 text-center py-2 rounded-lg bg-amber-400 text-black">
                   Sign up
                 </Link>
               </div>

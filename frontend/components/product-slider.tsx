@@ -51,15 +51,15 @@ export function ProductSlider({
           bgColor: "from-yellow-500/10 to-orange-500/10",
           borderColor: "border-yellow-500/20",
           titleColor: "text-yellow-400",
-          gradient: "from-yellow-500 to-orange-500"
+          gradient: "from-amber-400 to-amber-400"
         }
       case "trending":
         return {
           icon: <TrendingUp className="w-5 h-5" />,
-          bgColor: "from-blue-500/10 to-cyan-500/10",
+          bgColor: "from-white/5 to-white/5",
           borderColor: "border-blue-500/20",
-          titleColor: "text-blue-400",
-          gradient: "from-blue-500 to-cyan-500"
+          titleColor: "text-amber-400",
+          gradient: "from-amber-400 to-amber-400"
         }
       case "discount":
         return {
@@ -67,15 +67,15 @@ export function ProductSlider({
           bgColor: "from-green-500/10 to-emerald-500/10",
           borderColor: "border-green-500/20",
           titleColor: "text-green-400",
-          gradient: "from-green-500 to-emerald-500"
+          gradient: "from-amber-400 to-amber-400"
         }
       default:
         return {
           icon: <Zap className="w-5 h-5" />,
-          bgColor: "from-purple-500/10 to-pink-500/10",
+          bgColor: "from-white/5 to-white/5",
           borderColor: "border-purple-500/20",
           titleColor: "text-purple-400",
-          gradient: "from-purple-500 to-pink-500"
+          gradient: "from-amber-400 to-amber-400"
         }
     }
   }
@@ -158,7 +158,7 @@ export function ProductSlider({
                 {title}
               </h2>
               {variant !== "default" && (
-                <span className={`px-2 py-1 text-xs font-semibold rounded-full bg-gradient-to-r ${variantStyles.gradient} text-white`}>
+                <span className={`px-2 py-1 text-xs font-semibold rounded-full bg-gradient-to-r ${variantStyles.gradient} text-black`}>
                   {variant.charAt(0).toUpperCase() + variant.slice(1)}
                 </span>
               )}
@@ -173,7 +173,7 @@ export function ProductSlider({
           {showViewAll && (
             <Link href="/products">
               <motion.button 
-                className="text-blue-400 hover:text-blue-300 font-medium transition-colors duration-200 flex items-center gap-1"
+                className="text-amber-400 hover:text-amber-300 font-medium transition-colors duration-200 flex items-center gap-1"
                 whileHover={{ x: 5 }}
                 whileTap={{ scale: 0.95 }}
               >
